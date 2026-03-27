@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>روض - منصة تحفيظ القرآن</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#1a6b4a;--primary2:#2e9b6e;--primary3:#52c99a;--primary-light:#eaf7f2;
+  --accent:#e8a020;--accent2:#f5c842;--accent3:#fde98a;
+  --dark:#0d2b1e;--cream:#f4fdf9;--text:#1a3d2b;--muted:#5a8a72;
+  --red:#c0392b;--blue:#1a5fa8;--green:#1a6b4a;
+}
+body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--text);min-height:100vh}
+.hidden{display:none!important}
+#welcomePage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#0d2b1e 0%,#1a6b4a 50%,#2e9b6e 100%);padding:20px;text-align:center;position:relative;overflow:hidden;}
+#welcomePage::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%2352c99a' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.logo-area{position:relative;z-index:1;margin-bottom:30px}
+.logo-emoji{font-size:70px;display:block;margin-bottom:10px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.site-name{font-family:'Amiri',serif;font-size:56px;font-weight:700;color:#fde98a;text-shadow:0 2px 20px rgba(232,160,32,0.4)}
+.site-tagline{color:rgba(255,255,255,0.85);font-size:18px;margin-top:8px}
+.welcome-card{background:rgba(255,255,255,0.97);border-radius:20px;padding:40px;width:100%;max-width:420px;position:relative;z-index:1;box-shadow:0 20px 60px rgba(0,0,0,0.35);border-top:4px solid var(--accent);}
+.welcome-card h2{font-size:22px;color:var(--primary);margin-bottom:8px;font-weight:700}
+.welcome-card p{color:var(--muted);font-size:14px;margin-bottom:24px}
+.inp{width:100%;padding:12px 16px;border:2px solid #c8e6d8;border-radius:10px;font-family:'Cairo',sans-serif;font-size:15px;color:var(--dark);background:#f4fdf9;transition:.2s;margin-bottom:14px;outline:none;}
+.inp:focus{border-color:var(--primary2);background:#fff}
+.btn{width:100%;padding:13px;border:none;border-radius:10px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:16px;font-weight:700;transition:.2s;}
+.btn-main{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;box-shadow:0 4px 15px rgba(26,107,74,0.35)}
+.btn-main:hover{transform:translateY(-2px)}
+.err{background:#fff3f3;border:1px solid #fcc;color:var(--red);padding:10px;border-radius:8px;font-size:13px;margin-top:10px;display:none}
+.navbar{background:linear-gradient(135deg,var(--dark),var(--primary));padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,0.25);}
+.nav-brand{font-family:'Amiri',serif;color:#fff;font-size:24px;font-weight:700}
+.nav-tabs{display:flex;gap:4px}
+.nav-tab{padding:8px 12px;border:none;border-radius:8px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:12px;font-weight:600;background:rgba(255,255,255,0.15);color:#fff;transition:.2s;}
+.nav-tab:hover,.nav-tab.active{background:rgba(255,255,255,0.9);color:var(--primary)}
+.nav-logout{padding:7px 12px;border:2px solid rgba(255,255,255,0.6);border-radius:8px;background:transparent;color:#fff;font-family:'Cairo',sans-serif;font-size:13px;cursor:pointer;transition:.2s}
+.nav-logout:hover{background:rgba(255,255,255,0.2)}
+.page{display:none;padding:24px;max-width:900px;margin:0 auto}
+.page.active-page{display:block}
+.card{background:#fff;border-radius:16px;padding:24px;margin-bottom:20px;box-shadow:0 2px 12px rgba(26,107,74,0.09);border:1px solid #c8e6d8}
+.card-title{font-size:18px;font-weight:700;color:var(--primary);margin-bottom:16px;display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--primary-light);padding-bottom:10px}
+.hafzi-content{background:var(--primary-light);border-radius:12px;padding:16px;border:1px solid #a8d9c4;min-height:60px;font-size:15px;line-height:1.8;white-space:pre-wrap}
+.hafzi-empty{color:#aaa;font-style:italic;font-size:14px}
+.sura-badge{display:inline-block;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;margin:4px;}
+.renewal-info{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.info-box{background:var(--primary-light);border-radius:12px;padding:16px;border:1px solid #a8d9c4;text-align:center}
+.info-box .val{font-size:20px;font-weight:700;color:var(--primary)}
+.info-box .lbl{font-size:12px;color:var(--muted);margin-top:4px}
+.zoom-link{display:block;padding:14px;background:linear-gradient(135deg,#1a5fa8,#2176d6);color:#fff;border-radius:12px;text-align:center;text-decoration:none;font-weight:700;font-size:15px;margin-top:12px;transition:.2s;box-shadow:0 3px 10px rgba(26,95,168,0.3);}
+.zoom-link:hover{transform:translateY(-2px)}
+.about-hero{background:linear-gradient(135deg,var(--dark),var(--primary2));border-radius:16px;padding:30px;color:#fff;text-align:center;margin-bottom:20px;}
+.about-hero h2{font-family:'Amiri',serif;font-size:28px;margin-bottom:8px}
+.about-points{list-style:none}
+.about-points li{padding:10px 0;border-bottom:1px solid #c8e6d8;font-size:15px;line-height:1.7;display:flex;gap:10px}
+.about-points li:last-child{border:none}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;margin-top:16px;transition:.2s;}
+.wa-btn:hover{transform:translateY(-2px)}
+.alert-banner{background:linear-gradient(135deg,#fff8e1,#ffe0b2);border:2px solid #ff9800;border-radius:12px;padding:16px;margin-bottom:20px;display:flex;gap:12px;align-items:flex-start;}
+.alert-banner h4{color:#e65100;font-weight:700;margin-bottom:4px}
+.alert-banner p{color:#bf360c;font-size:13px}
+.watermark{text-align:center;padding:14px;font-size:13px;color:var(--muted);background:#fff;border-top:1px solid #c8e6d8;margin-top:10px;border-radius:0 0 16px 16px}
+.watermark a{color:var(--primary2);text-decoration:none;font-weight:700}
+.rating-stars{display:flex;gap:6px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.star{font-size:28px;cursor:pointer;transition:.2s;opacity:0.35}
+.star.active{opacity:1;transform:scale(1.1)}
+.rating-box{background:var(--primary-light);border-radius:12px;padding:16px;border:1px solid #a8d9c4;margin-bottom:12px;text-align:center}
+.rating-display{display:flex;align-items:center;gap:6px;justify-content:center;font-size:15px;font-weight:700;color:var(--primary)}
+.admin-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.admin-tab{padding:8px 16px;border:2px solid var(--primary2);border-radius:10px;background:#fff;color:var(--primary);font-family:'Cairo',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;}
+.admin-tab:hover,.admin-tab.active{background:var(--primary2);color:#fff}
+.admin-section{display:none}
+.admin-section.active{display:block}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-lbl{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.student-row{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--primary-light);border-radius:10px;margin-bottom:8px;border:1px solid #a8d9c4;flex-wrap:wrap;}
+.student-name{font-weight:700;color:var(--primary);flex:1;min-width:120px}
+.student-info{font-size:12px;color:var(--muted)}
+.btn-sm{padding:6px 12px;border:none;border-radius:8px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:12px;font-weight:600;transition:.2s;}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-sm:hover{opacity:.85;transform:translateY(-1px)}
+select.inp{cursor:pointer}
+textarea.inp{resize:vertical;min-height:80px}
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;margin:2px}
+.tag-green{background:#e8f5e9;color:var(--green)}
+.tag-red{background:#ffebee;color:var(--red)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);}
+.modal{background:#fff;border-radius:20px;padding:30px;width:100%;max-width:520px;box-shadow:0 20px 60px rgba(0,0,0,0.25);border-top:4px solid var(--primary2);max-height:90vh;overflow-y:auto;}
+.modal h3{font-size:20px;color:var(--primary);margin-bottom:20px;font-weight:700}
+.modal-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.modal-btn{flex:1;padding:13px;border:none;border-radius:10px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;transition:.2s;min-width:100px;}
+.student-check-list{max-height:200px;overflow-y:auto;border:1px solid #a8d9c4;border-radius:10px;padding:8px;background:var(--primary-light);}
+.student-check-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;}
+.student-check-item:hover{background:rgba(46,155,110,0.1)}
+.student-check-item input[type=checkbox]{width:16px;height:16px;accent-color:var(--primary2);cursor:pointer;}
+.student-check-item label{cursor:pointer;font-size:14px;font-weight:600;color:var(--primary)}
+.cert-body{text-align:center;padding:10px 0}
+.cert-title{font-family:'Amiri',serif;font-size:30px;color:var(--primary);margin-bottom:8px}
+.cert-name{font-family:'Amiri',serif;font-size:26px;color:var(--accent);font-weight:700;margin:10px 0}
+.cert-text{font-size:15px;line-height:1.9;color:var(--dark);margin:16px 0}
+.cert-sign{margin-top:20px;font-size:14px;color:var(--muted)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a6b4a;color:#fff;padding:12px 24px;border-radius:12px;font-size:14px;font-weight:600;z-index:9999;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap;}
+.toast.show{opacity:1}
+@media(max-width:600px){.renewal-info{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.nav-tab{padding:6px 8px;font-size:11px}.site-name{font-size:40px}.admin-tabs{gap:4px}.admin-tab{padding:6px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<!-- WELCOME -->
+<div id="welcomePage">
+  <div class="logo-area">
+    <span class="logo-emoji">🌿</span>
+    <div class="site-name">روض</div>
+    <div class="site-tagline">منصة تحفيظ القرآن الكريم</div>
+  </div>
+  <div class="welcome-card">
+    <h2>مرحباً بك في روض 🌿</h2>
+    <p>سجّل دخولك بالمعلومات التي أعطاك إياها الشيخ</p>
+    <input class="inp" id="loginUser" type="text" placeholder="اسم المستخدم">
+    <input class="inp" id="loginPass" type="password" placeholder="كلمة المرور">
+    <button class="btn btn-main" id="loginBtn">دخول ✨</button>
+    <div class="err" id="loginErr"></div>
+    <div style="margin-top:18px;text-align:center;font-size:12px;color:#aaa">
+      Built with ❤️ by programmer Malik El-Bialy · 📱
+      <a href="https://wa.me/966547308744" style="color:var(--primary2)">+966 54 730 8744</a>
+    </div>
+  </div>
+</div>
+
+<!-- STUDENT APP -->
+<div id="studentApp" class="hidden">
+  <div class="navbar">
+    <div class="nav-brand">🌿 روض</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showPage('hafzi',this)">📖 حفظي</button>
+      <button class="nav-tab" onclick="showPage('khatma',this)">🏆 الختمة</button>
+      <button class="nav-tab" onclick="showPage('renewal',this)">🔄 اشتراكي</button>
+      <button class="nav-tab" onclick="showPage('about',this)">💚 عني</button>
+    </div>
+    <button class="nav-logout" onclick="doLogout()">خروج</button>
+  </div>
+  <div id="alertBanner" class="hidden" style="padding:16px 24px 0;max-width:900px;margin:0 auto">
+    <div class="alert-banner">
+      <div style="font-size:24px">⚠️</div>
+      <div><h4>اشتراكك منتهي!</h4><p>يرجى التواصل مع الشيخ لتجديد اشتراكك</p></div>
+    </div>
+  </div>
+  <div class="page active-page" id="page-hafzi">
+    <div class="card">
+      <div class="card-title">⭐ تقييم الحصة الماضية</div>
+      <div id="myRatingDisplay"><p style="color:#aaa;font-size:14px">جاري التحميل...</p></div>
+    </div>
+    <div class="card"><div class="card-title">📖 الجديد</div><div class="hafzi-content" id="h-jadeed"><span class="hafzi-empty">لم يُحدَّد بعد</span></div></div>
+    <div class="card"><div class="card-title">🔁 الماضي القريب</div><div class="hafzi-content" id="h-qareeb"><span class="hafzi-empty">لم يُحدَّد بعد</span></div></div>
+    <div class="card"><div class="card-title">📚 الماضي البعيد</div><div class="hafzi-content" id="h-baeed"><span class="hafzi-empty">لم يُحدَّد بعد</span></div></div>
+    <div id="extraSections"></div>
+    <div class="watermark">Built with ❤️ by programmer Malik El-Bialy · 📱 <a href="https://wa.me/966547308744">+966 54 730 8744</a></div>
+  </div>
+  <div class="page" id="page-khatma">
+    <div class="card"><div class="card-title">🏆 الختمة</div><p style="font-size:14px;color:var(--muted);margin-bottom:16px">السور التي أتممت حفظها</p><div id="khatmaList"></div></div>
+    <div class="card"><div class="card-title">📍 بداية رحلتي</div><div style="font-size:18px;font-weight:700;color:var(--primary)" id="startSura">—</div></div>
+    <div class="watermark">Built with ❤️ by programmer Malik El-Bialy · 📱 <a href="https://wa.me/966547308744">+966 54 730 8744</a></div>
+  </div>
+  <div class="page" id="page-renewal">
+    <div class="card">
+      <div class="card-title">🔄 تفاصيل الاشتراك</div>
+      <div class="renewal-info">
+        <div class="info-box"><div class="val" id="r-start">—</div><div class="lbl">بداية الاشتراك</div></div>
+        <div class="info-box"><div class="val" id="r-end">—</div><div class="lbl">نهاية الاشتراك</div></div>
+        <div class="info-box"><div class="val" id="r-price">—</div><div class="lbl">قيمة الاشتراك</div></div>
+        <div class="info-box"><div class="val" id="r-status">—</div><div class="lbl">الحالة</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🎥 رابط الحصة</div>
+      <a id="zoomLink" class="zoom-link hidden" target="_blank">🔗 انضم للحصة الآن</a>
+      <p id="noZoom" style="color:#aaa;font-size:14px">لا يوجد رابط حصة حالياً</p>
+    </div>
+    <div class="watermark">Built with ❤️ by programmer Malik El-Bialy · 📱 <a href="https://wa.me/966547308744">+966 54 730 8744</a></div>
+  </div>
+  <div class="page" id="page-about">
+    <div class="about-hero"><h2>🌿 الشيخ</h2><p>( أزهري متخصص )</p></div>
+    <div class="card">
+      <div class="card-title">💬 رسالتي</div>
+      <p style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:12px;text-align:center">"لكل طالب بصمة فريدة، ولكل بصمة خطة خاصة." 🩵</p>
+      <p style="font-size:14px;line-height:2">مهمتي هي تصميم رحلة قرآنية شخصية لك، تجمع بين قوة الحفظ، وعمق الفهم، وثبات المراجعة.</p>
+      <ul class="about-points" style="margin-top:16px">
+        <li><span>👈</span><span><strong>حفظًا جديدًا مُتقنًا:</strong> نبدأ كل آية بالتلاوة الصحيحة والتجويد المطبق.</span></li>
+        <li><span>👈</span><span><strong>مراجعة راسخة:</strong> نطبق نظام التثبيت المستمر لنجعل ما حفظته جزءًا من ذاكرتك.</span></li>
+        <li><span>👈</span><span><strong>فهمًا واعيًا:</strong> نغوص في تفسير الآيات ونستخرج الدروس الإيمانية.</span></li>
+        <li><span>👈</span><span><strong>إرشادًا واقعيًا:</strong> حوارات مفتوحة للشباب في تحدياتهم.</span></li>
+      </ul>
+    </div>
+    <a href="https://wa.me/201286764419" target="_blank" class="wa-btn" style="max-width:900px;margin:0 auto 20px;display:flex">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      تواصل مع الشيخ على واتساب
+    </a>
+    <div class="watermark">Built with ❤️ by programmer Malik El-Bialy · 📱 <a href="https://wa.me/966547308744">+966 54 730 8744</a></div>
+  </div>
+</div>
+
+<!-- PARENT APP -->
+<div id="parentApp" class="hidden">
+  <div class="navbar">
+    <div class="nav-brand">🌿 روض — ولي الأمر</div>
+    <button class="nav-logout" onclick="doLogout()">خروج</button>
+  </div>
+  <div style="padding:24px;max-width:900px;margin:0 auto">
+    <div id="parentStudentsList"></div>
+    <div class="watermark">Built with ❤️ by programmer Malik El-Bialy · 📱 <a href="https://wa.me/966547308744">+966 54 730 8744</a></div>
+  </div>
+</div>
+
+<!-- ADMIN APP -->
+<div id="adminApp" class="hidden">
+  <div class="navbar">
+    <div class="nav-brand">🌿 روض — الإدارة</div>
+    <button class="nav-logout" onclick="doLogout()">خروج</button>
+  </div>
+  <div style="padding:24px;max-width:1000px;margin:0 auto">
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="showAdmin('students',this)">👥 الطلاب</button>
+      <button class="admin-tab" onclick="showAdmin('addStudent',this)">➕ إضافة طالب</button>
+      <button class="admin-tab" onclick="showAdmin('parents',this)">👨‍👦 أولياء الأمور</button>
+      <button class="admin-tab" onclick="showAdmin('ratings',this)">⭐ التقييمات</button>
+      <button class="admin-tab" onclick="showAdmin('hafzi',this)">📖 محتوى الحفظ</button>
+      <button class="admin-tab" onclick="showAdmin('zoom',this)">🎥 رابط الحصة</button>
+    </div>
+
+    <div class="admin-section active" id="admin-students">
+      <div class="card">
+        <div class="card-title">👥 قائمة الطلاب</div>
+        <div id="studentsList"><div style="color:#aaa;font-size:14px;text-align:center;padding:20px">جاري التحميل...</div></div>
+      </div>
+    </div>
+
+    <div class="admin-section" id="admin-addStudent">
+      <div class="card">
+        <div class="card-title" id="addStudentTitle">➕ إضافة طالب جديد</div>
+        <div class="form-row">
+          <div><div class="form-lbl">اسم الطالب *</div><input class="inp" id="s-name" placeholder="محمد أحمد"></div>
+          <div><div class="form-lbl">اسم المستخدم *</div><input class="inp" id="s-user" placeholder="للدخول للموقع"></div>
+        </div>
+        <div class="form-row">
+          <div><div class="form-lbl">كلمة المرور *</div><input class="inp" id="s-pass" type="text" placeholder="كلمة المرور"></div>
+          <div><div class="form-lbl">بداية السورة</div><input class="inp" id="s-sura" placeholder="مثال: الفاتحة"></div>
+        </div>
+        <div class="form-row">
+          <div><div class="form-lbl">تاريخ بداية الاشتراك</div><input class="inp" id="s-start" type="date"></div>
+          <div><div class="form-lbl">قيمة الاشتراك الشهري</div><input class="inp" id="s-price" placeholder="مثال: 200 جنيه"></div>
+        </div>
+        <div style="margin-bottom:16px"><div class="form-lbl">البريد الإلكتروني (اختياري)</div><input class="inp" id="s-email" placeholder="للتواصل" style="margin-bottom:0"></div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-main" style="max-width:180px" onclick="saveStudent()">حفظ الطالب ✅</button>
+          <button class="btn" id="cancelBtn" style="background:#eee;color:var(--primary);max-width:120px;display:none" onclick="resetStudentForm()">إلغاء</button>
+        </div>
+        <div id="saveMsg" style="margin-top:12px;display:none;font-size:14px"></div>
+      </div>
+    </div>
+
+    <div class="admin-section" id="admin-parents">
+      <div class="card">
+        <div class="card-title">👨‍👦 إضافة حساب ولي أمر</div>
+        <div class="form-row">
+          <div><div class="form-lbl">اسم ولي الأمر *</div><input class="inp" id="p-name" placeholder="والد محمد"></div>
+          <div><div class="form-lbl">اسم المستخدم *</div><input class="inp" id="p-user" placeholder="parent_user"></div>
+        </div>
+        <div class="form-row">
+          <div><div class="form-lbl">كلمة المرور *</div><input class="inp" id="p-pass" type="text" placeholder="كلمة المرور"></div>
+          <div>
+            <div class="form-lbl">الطلاب المرتبطون</div>
+            <div id="parentStudentCheckList" class="student-check-list"></div>
+          </div>
+        </div>
+        <button class="btn btn-main" style="max-width:200px" onclick="saveParent()">حفظ ولي الأمر ✅</button>
+        <div id="parentSaveMsg" style="margin-top:10px;display:none;font-size:14px"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">📋 قائمة أولياء الأمور</div>
+        <div id="parentsList"><div style="color:#aaa;font-size:14px;text-align:center;padding:20px">لا يوجد</div></div>
+      </div>
+    </div>
+
+    <div class="admin-section" id="admin-ratings">
+      <div class="card">
+        <div class="card-title">⭐ تقييم الطالب في الحصة الماضية</div>
+        <div class="form-lbl" style="margin-bottom:8px">اختر الطالب</div>
+        <select class="inp" id="ratingStudent" onchange="loadStudentRatingAdmin()"><option value="">-- اختر طالبًا --</option></select>
+        <div id="ratingAdminArea" class="hidden" style="margin-top:16px">
+          <div class="rating-box">
+            <p style="font-weight:700;color:var(--primary);margin-bottom:10px">اختر التقييم:</p>
+            <div class="rating-stars" id="adminStars"></div>
+            <p id="ratingValText" style="font-size:13px;color:var(--muted);margin:6px 0">لم يتم الاختيار</p>
+            <div style="margin-top:12px">
+              <div class="form-lbl">ملاحظات الشيخ</div>
+              <textarea class="inp" id="ratingNote" placeholder="أداء الطالب، نقاط القوة والضعف..."></textarea>
+            </div>
+            <button class="btn btn-main" style="max-width:200px;margin:0 auto" onclick="saveRating()">حفظ التقييم ⭐</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-section" id="admin-hafzi">
+      <div class="card">
+        <div class="card-title">📖 تحديث محتوى الحفظ</div>
+        <div class="form-lbl" style="margin-bottom:8px">اختر الطالب</div>
+        <select class="inp" id="hafziStudent" onchange="loadHafziForEdit()"><option value="">-- اختر طالبًا --</option></select>
+        <div id="hafziEditArea" class="hidden" style="margin-top:16px">
+          <div class="form-row">
+            <div><div class="form-lbl">الجديد</div><textarea class="inp" id="h-e-jadeed" placeholder="محتوى الحفظ الجديد..."></textarea></div>
+            <div><div class="form-lbl">الماضي القريب</div><textarea class="inp" id="h-e-qareeb" placeholder="المراجعة القريبة..."></textarea></div>
+          </div>
+          <div class="form-row">
+            <div><div class="form-lbl">الماضي البعيد</div><textarea class="inp" id="h-e-baeed" placeholder="المراجعة البعيدة..."></textarea></div>
+            <div>
+              <div class="form-lbl">➕ إضافة قسم مخصص</div>
+              <input class="inp" id="newSectionTitle" placeholder="اسم القسم الجديد" style="margin-bottom:8px">
+              <button class="btn-sm btn-blue" onclick="addCustomSection()">إضافة القسم</button>
+            </div>
+          </div>
+          <div id="customSectionsEdit"></div>
+          <hr style="margin:16px 0;border-color:#c8e6d8">
+          <div class="form-lbl" style="margin-bottom:8px">✅ السور المكتملة (الختمة)</div>
+          <div style="display:flex;gap:8px;margin-bottom:10px">
+            <input class="inp" id="newSura" placeholder="اسم السورة" style="margin:0;flex:1">
+            <button class="btn-sm btn-green" onclick="addSura()">إضافة</button>
+          </div>
+          <div id="suraListEdit" style="margin-bottom:16px"></div>
+          <button class="btn btn-main" onclick="saveHafzi()">حفظ التغييرات ✅</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-section" id="admin-zoom">
+      <div class="card">
+        <div class="card-title">🎥 رابط الحصة</div>
+        <div class="form-lbl" style="margin-bottom:8px">رابط Zoom / Meet</div>
+        <input class="inp" id="zoomInput" placeholder="https://zoom.us/j/...">
+        <div class="form-lbl" style="margin-bottom:8px;margin-top:4px">نص الرابط</div>
+        <input class="inp" id="zoomLabel" placeholder="مثال: حصة الخميس الساعة 8">
+        <hr style="margin:16px 0;border-color:#c8e6d8">
+        <div class="form-lbl" style="margin-bottom:10px">👥 اختر الطلاب اللي يشوفوا الرابط:</div>
+        <div class="student-check-list" id="zoomStudentsList"></div>
+        <div style="display:flex;gap:8px;margin-top:10px;margin-bottom:16px">
+          <button class="btn-sm btn-blue" onclick="selectAllZoom()">تحديد الكل</button>
+          <button class="btn-sm" style="background:#eee;color:var(--primary)" onclick="deselectAllZoom()">إلغاء الكل</button>
+        </div>
+        <button class="btn btn-main" onclick="saveZoom()">حفظ رابط الحصة ✅</button>
+      </div>
+    </div>
+    <div class="watermark" style="border-radius:16px;margin-top:20px">Built with ❤️ by programmer Malik El-Bialy · 📱 <a href="https://wa.me/966547308744">+966 54 730 8744</a></div>
+  </div>
+</div>
+
+<!-- STUDENT MODAL -->
+<div class="modal-overlay hidden" id="studentModal">
+  <div class="modal">
+    <h3>📋 تعديل: <span id="modal-sname"></span></h3>
+    <div class="form-row">
+      <div><div class="form-lbl">الاسم</div><input class="inp" id="m-name"></div>
+      <div><div class="form-lbl">المستخدم</div><input class="inp" id="m-user"></div>
+    </div>
+    <div class="form-row">
+      <div><div class="form-lbl">كلمة المرور</div><input class="inp" id="m-pass" type="text"></div>
+      <div><div class="form-lbl">بداية السورة</div><input class="inp" id="m-sura"></div>
+    </div>
+    <div class="form-row">
+      <div><div class="form-lbl">بداية الاشتراك</div><input class="inp" id="m-start" type="date"></div>
+      <div><div class="form-lbl">قيمة الاشتراك</div><input class="inp" id="m-price"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn" style="background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff" onclick="updateStudent()">حفظ ✅</button>
+      <button class="modal-btn" style="background:#ffebee;color:var(--red)" onclick="deleteStudent()">🗑️ حذف</button>
+      <button class="modal-btn" style="background:#eee;color:var(--primary)" onclick="closeModal('studentModal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATE MODAL -->
+<div class="modal-overlay hidden" id="certModal">
+  <div class="modal" style="max-width:580px;background:linear-gradient(135deg,#eaf7f2,#f4fdf9);border:3px solid var(--primary2)">
+    <div class="cert-body">
+      <div style="font-size:40px">🌙⭐🌙</div>
+      <div class="cert-title">شهادة إتمام الحفظ</div>
+      <div style="font-size:14px;color:var(--muted);margin-bottom:16px">بسم الله الرحمن الرحيم</div>
+      <p style="font-size:14px;color:var(--muted)">يُشهد بأن الطالب</p>
+      <div class="cert-name" id="cert-student-name">—</div>
+      <div class="cert-text">قد أتم بحمد الله حفظ سورة <strong id="cert-sura">—</strong> وأجاد تلاوتها، فجزاه الله خيرًا.</div>
+      <div class="cert-sign">
+        <p>الشيخ احمد بن محمد — منصة روض 🌿</p>
+        <p id="cert-date" style="margin-top:4px;font-size:12px"></p>
+      </div>
+      <div style="margin-top:20px;display:flex;gap:10px;justify-content:center">
+        <button class="btn btn-main" style="width:auto;padding:10px 24px" onclick="window.print()">🖨️ طباعة</button>
+        <button class="modal-btn" style="background:#eee;color:var(--primary);width:auto;padding:10px 24px" onclick="closeModal('certModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, doc, setDoc, getDoc, getDocs, collection, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey:"AIzaSyC9ZPSKntAa1trzRc5QIymr9c_zam4REic",
+  authDomain:"rawed-cd9f0.firebaseapp.com",
+  projectId:"rawed-cd9f0",
+  storageBucket:"rawed-cd9f0.firebasestorage.app",
+  messagingSenderId:"687285770752",
+  appId:"1:687285770752:web:0dd0928546f5ece98d96e5"
+});
+const db = getFirestore(app);
+
+// STATE
+let currentUser = null;
+let _modalId = null;
+let currentSuras = [];
+let currentCustomSections = [];
+let allStudentsCache = [];
+let allParentsCache = [];
+let adminRatingVal = 0;
+
+// HELPERS
+const $ = id => document.getElementById(id);
+const show = id => { const el=$(id); if(el) el.classList.remove('hidden'); };
+const hide = id => { const el=$(id); if(el) el.classList.add('hidden'); };
+
+function toast(msg, color='#1a6b4a'){
+  const t=$('toast');
+  t.textContent = msg;
+  t.style.background = color;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function fmtDate(d){ return d ? new Date(d).toLocaleDateString('ar-EG') : '—'; }
+
+function calcEnd(start){
+  if(!start) return null;
+  const d = new Date(start);
+  d.setMonth(d.getMonth() + 1);
+  return d.toISOString().split('T')[0];
+}
+
+function isExpired(end){ return end ? new Date(end) < new Date() : false; }
+
+// =================== AUTH ===================
+async function doLogin(){
+  const u = $('loginUser').value.trim();
+  const p = $('loginPass').value.trim();
+  const errEl = $('loginErr');
+  errEl.style.display = 'none';
+
+  if(!u || !p){
+    errEl.textContent = 'يرجى إدخال البيانات';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  // Admin check
+  if(u === 'محمد احمد' && p === '12345'){
+    $('welcomePage').classList.add('hidden');
+    show('adminApp');
+    loadAdminData();
+    return;
+  }
+
+  try {
+    // Check parents
+    const pSnap = await getDocs(collection(db,'parents'));
+    let foundParent = null;
+    pSnap.forEach(d => {
+      const s = d.data();
+      if(s.username === u && s.password === p) foundParent = {id: d.id, ...s};
+    });
+    if(foundParent){
+      currentUser = {...foundParent, role:'parent'};
+      $('welcomePage').classList.add('hidden');
+      show('parentApp');
+      loadParentView(foundParent);
+      return;
+    }
+
+    // Check students
+    const snap = await getDocs(collection(db,'students'));
+    let found = null;
+    snap.forEach(d => {
+      const s = d.data();
+      if(s.username === u && s.password === p) found = {id: d.id, ...s};
+    });
+
+    if(!found){
+      errEl.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة';
+      errEl.style.display = 'block';
+      return;
+    }
+
+    currentUser = found;
+    $('welcomePage').classList.add('hidden');
+    show('studentApp');
+    loadStudentView();
+
+  } catch(e){
+    errEl.textContent = 'خطأ في الاتصال، حاول مرة أخرى';
+    errEl.style.display = 'block';
+    console.error(e);
+  }
+}
+
+function doLogout(){
+  currentUser = null;
+  _modalId = null;
+  $('loginUser').value = '';
+  $('loginPass').value = '';
+  hide('studentApp');
+  hide('adminApp');
+  hide('parentApp');
+  $('welcomePage').classList.remove('hidden');
+}
+
+// expose globally
+window.doLogout = doLogout;
+
+// =================== STUDENT VIEW ===================
+async function loadStudentView(){
+  const d = currentUser;
+  const h = d.hafzi || {};
+
+  $('h-jadeed').innerHTML = h.jadeed ? h.jadeed.replace(/\n/g,'<br>') : '<span class="hafzi-empty">لم يُحدَّد بعد</span>';
+  $('h-qareeb').innerHTML = h.qareeb ? h.qareeb.replace(/\n/g,'<br>') : '<span class="hafzi-empty">لم يُحدَّد بعد</span>';
+  $('h-baeed').innerHTML  = h.baeed  ? h.baeed.replace(/\n/g,'<br>')  : '<span class="hafzi-empty">لم يُحدَّد بعد</span>';
+
+  const extra = $('extraSections');
+  extra.innerHTML = '';
+  (h.extra || []).forEach(s => {
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.innerHTML = '<div class="card-title">📌 ' + s.title + '</div><div class="hafzi-content">' + (s.content || '<span class="hafzi-empty">فارغ</span>') + '</div>';
+    extra.appendChild(div);
+  });
+
+  $('startSura').textContent = d.startSura || '—';
+  const suras = d.completedSuras || [];
+  $('khatmaList').innerHTML = suras.length
+    ? suras.map(s => '<span class="sura-badge">✅ ' + s + '</span>').join('')
+    : '<span class="hafzi-empty">لا توجد سور مكتملة بعد</span>';
+
+  const end = calcEnd(d.startDate);
+  $('r-start').textContent = fmtDate(d.startDate);
+  $('r-end').textContent   = fmtDate(end);
+  $('r-price').textContent = d.price || '—';
+  const exp = isExpired(end);
+  $('r-status').textContent = exp ? '❌ منتهي' : '✅ فعّال';
+  $('r-status').style.color = exp ? 'var(--red)' : 'var(--green)';
+  if(exp) show('alertBanner'); else hide('alertBanner');
+
+  // Zoom
+  try {
+    const zSnap = await getDoc(doc(db,'settings','zoom'));
+    if(zSnap.exists()){
+      const zd = zSnap.data();
+      const allowed = zd.allowedStudents || [];
+      const canSee = allowed.length === 0 || allowed.includes(d.id);
+      if(zd.url && canSee){
+        const zl = $('zoomLink');
+        zl.href = zd.url;
+        zl.textContent = '🔗 ' + (zd.label || 'انضم للحصة الآن');
+        show('zoomLink');
+        $('noZoom').style.display = 'none';
+      } else {
+        hide('zoomLink');
+        $('noZoom').style.display = 'block';
+      }
+    }
+  } catch(e){ console.error(e); }
+
+  // Rating
+  await loadMyRating();
+}
+
+async function loadMyRating(){
+  const disp = $('myRatingDisplay');
+  try {
+    const snap = await getDoc(doc(db,'ratings', currentUser.id));
+    if(snap.exists()){
+      const r = snap.data();
+      const filled = '⭐'.repeat(r.stars || 0);
+      const empty  = '☆'.repeat(5 - (r.stars || 0));
+      disp.innerHTML =
+        '<div class="rating-box">' +
+        '<div class="rating-display" style="font-size:22px">' + filled + empty + ' ' + (r.stars||0) + '/5</div>' +
+        (r.note ? '<p style="margin-top:10px;font-size:14px;color:var(--muted);line-height:1.8">💬 ' + r.note + '</p>' : '') +
+        '<p style="font-size:12px;color:#aaa;margin-top:8px">آخر تحديث: ' + (r.date||'—') + '</p>' +
+        '</div>';
+    } else {
+      disp.innerHTML = '<p style="color:#aaa;font-size:14px">لم يتم التقييم بعد</p>';
+    }
+  } catch(e){ disp.innerHTML = '<p style="color:#aaa;font-size:14px">تعذر تحميل التقييم</p>'; }
+}
+
+window.showPage = function(p, btn){
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active-page'));
+  document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+  $('page-' + p).classList.add('active-page');
+  btn.classList.add('active');
+};
+
+// =================== PARENT VIEW ===================
+async function loadParentView(parent){
+  const cont = $('parentStudentsList');
+  cont.innerHTML = '<div style="color:#aaa;text-align:center;padding:20px">جاري التحميل...</div>';
+  const linkedIds = parent.linkedStudents || [];
+  if(!linkedIds.length){
+    cont.innerHTML = '<div class="card"><p style="color:#aaa">لا يوجد طلاب مرتبطون</p></div>';
+    return;
+  }
+
+  let html = '';
+  for(const sid of linkedIds){
+    try {
+      const sSnap = await getDoc(doc(db,'students', sid));
+      if(!sSnap.exists()) continue;
+      const s = sSnap.data();
+      const h = s.hafzi || {};
+      const suras = s.completedSuras || [];
+      const end = calcEnd(s.startDate);
+      const exp = isExpired(end);
+
+      let ratingHtml = '<p style="color:#aaa;font-size:13px">لم يتم التقييم بعد</p>';
+      try {
+        const rSnap = await getDoc(doc(db,'ratings', sid));
+        if(rSnap.exists()){
+          const r = rSnap.data();
+          ratingHtml =
+            '<div class="rating-display" style="font-size:20px">' +
+            '⭐'.repeat(r.stars||0) + '☆'.repeat(5-(r.stars||0)) +
+            ' <strong>' + (r.stars||0) + '/5</strong></div>' +
+            (r.note ? '<p style="font-size:13px;color:var(--muted);margin-top:6px">💬 ' + r.note + '</p>' : '');
+        }
+      } catch(e){}
+
+      html +=
+        '<div class="card">' +
+        '<div class="card-title">👤 ' + (s.name||'—') + '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">' +
+        '<div class="info-box"><div class="val">' + fmtDate(s.startDate) + '</div><div class="lbl">بداية الاشتراك</div></div>' +
+        '<div class="info-box"><div class="val" style="color:' + (exp?'var(--red)':'var(--green)') + '">' + (exp?'❌ منتهي':'✅ فعّال') + '</div><div class="lbl">الحالة</div></div>' +
+        '</div>' +
+        '<div style="margin-bottom:14px"><div class="form-lbl" style="margin-bottom:6px">📖 الجديد في الحفظ</div>' +
+        '<div class="hafzi-content" style="font-size:14px">' + (h.jadeed||'<span class="hafzi-empty">لم يُحدَّد</span>') + '</div></div>' +
+        '<div style="margin-bottom:14px"><div class="form-lbl" style="margin-bottom:6px">🏆 السور المكتملة (' + suras.length + ')</div>' +
+        '<div>' + (suras.length ? suras.map(sv=>'<span class="sura-badge" style="font-size:12px">'+sv+'</span>').join('') : '<span class="hafzi-empty">لا يوجد</span>') + '</div></div>' +
+        '<div><div class="form-lbl" style="margin-bottom:8px">⭐ تقييم الحصة الماضية</div>' + ratingHtml + '</div>' +
+        '</div>';
+    } catch(e){ console.error(e); }
+  }
+  cont.innerHTML = html || '<div class="card"><p style="color:#aaa">لا بيانات</p></div>';
+}
+
+// =================== ADMIN ===================
+async function loadAdminData(){
+  await fetchAllStudents();
+  await fetchAllParents();
+  renderStudentsList();
+  populateHafziSelect();
+  populateZoomStudents([]);
+  populateRatingSelect();
+  populateParentStudentChecks();
+  renderParentsList();
+  try {
+    const zSnap = await getDoc(doc(db,'settings','zoom'));
+    if(zSnap.exists()){
+      const zd = zSnap.data();
+      $('zoomInput').value = zd.url || '';
+      $('zoomLabel').value = zd.label || '';
+      populateZoomStudents(zd.allowedStudents || []);
+    }
+  } catch(e){}
+}
+
+async function fetchAllStudents(){
+  try {
+    const snap = await getDocs(collection(db,'students'));
+    allStudentsCache = [];
+    snap.forEach(d => allStudentsCache.push({id: d.id, ...d.data()}));
+  } catch(e){ console.error(e); }
+}
+
+async function fetchAllParents(){
+  try {
+    const snap = await getDocs(collection(db,'parents'));
+    allParentsCache = [];
+    snap.forEach(d => allParentsCache.push({id: d.id, ...d.data()}));
+  } catch(e){ console.error(e); }
+}
+
+function renderStudentsList(){
+  const list = $('studentsList');
+  if(!allStudentsCache.length){
+    list.innerHTML = '<div style="color:#aaa;font-size:14px;text-align:center;padding:20px">لا يوجد طلاب</div>';
+    return;
+  }
+  list.innerHTML = allStudentsCache.map(s => {
+    const end = calcEnd(s.startDate);
+    const exp = isExpired(end);
+    return '<div class="student-row">' +
+      '<div style="flex:1">' +
+      '<div class="student-name">' + (s.name||'—') + '</div>' +
+      '<div class="student-info">@' + (s.username||'—') + ' | ' + fmtDate(s.startDate) + ' | ' + (s.price||'—') +
+      ' <span class="tag ' + (exp?'tag-red':'tag-green') + '">' + (exp?'منتهي':'فعّال') + '</span></div>' +
+      '</div>' +
+      '<button class="btn-sm btn-blue" onclick="openStudentModal(\'' + s.id + '\')">✏️ تعديل</button>' +
+      '</div>';
+  }).join('');
+}
+
+function populateHafziSelect(){
+  const sel = $('hafziStudent');
+  sel.innerHTML = '<option value="">-- اختر طالبًا --</option>';
+  allStudentsCache.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.id;
+    opt.textContent = s.name || s.username;
+    sel.appendChild(opt);
+  });
+}
+
+function populateRatingSelect(){
+  const sel = $('ratingStudent');
+  sel.innerHTML = '<option value="">-- اختر طالبًا --</option>';
+  allStudentsCache.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.id;
+    opt.textContent = s.name || s.username;
+    sel.appendChild(opt);
+  });
+}
+
+function populateZoomStudents(selectedIds){
+  const cont = $('zoomStudentsList');
+  if(!allStudentsCache.length){
+    cont.innerHTML = '<div style="color:#aaa;font-size:13px;text-align:center;padding:10px">لا يوجد طلاب</div>';
+    return;
+  }
+  cont.innerHTML = allStudentsCache.map(s => {
+    const checked = selectedIds.includes(s.id) ? 'checked' : '';
+    return '<div class="student-check-item">' +
+      '<input type="checkbox" id="zc_' + s.id + '" value="' + s.id + '" ' + checked + '>' +
+      '<label for="zc_' + s.id + '">' + (s.name||s.username) + '</label>' +
+      '</div>';
+  }).join('');
+}
+
+function populateParentStudentChecks(){
+  const cont = $('parentStudentCheckList');
+  cont.innerHTML = allStudentsCache.map(s =>
+    '<div class="student-check-item">' +
+    '<input type="checkbox" id="ps_' + s.id + '" value="' + s.id + '">' +
+    '<label for="ps_' + s.id + '">' + (s.name||s.username) + '</label>' +
+    '</div>'
+  ).join('');
+}
+
+function renderParentsList(){
+  const list = $('parentsList');
+  if(!allParentsCache.length){
+    list.innerHTML = '<div style="color:#aaa;font-size:14px;text-align:center;padding:20px">لا يوجد</div>';
+    return;
+  }
+  list.innerHTML = allParentsCache.map(p => {
+    const linked = (p.linkedStudents||[]).map(id => {
+      const s = allStudentsCache.find(x => x.id === id);
+      return s ? s.name : '';
+    }).filter(Boolean).join('، ');
+    return '<div class="student-row">' +
+      '<div style="flex:1">' +
+      '<div class="student-name">' + (p.name||'—') + '</div>' +
+      '<div class="student-info">@' + (p.username||'—') + ' | الطلاب: ' + (linked||'—') + '</div>' +
+      '</div>' +
+      '<button class="btn-sm btn-red" onclick="deleteParent(\'' + p.id + '\')">🗑️ حذف</button>' +
+      '</div>';
+  }).join('');
+}
+
+window.selectAllZoom = () => {
+  document.querySelectorAll('#zoomStudentsList input[type=checkbox]').forEach(cb => cb.checked = true);
+};
+window.deselectAllZoom = () => {
+  document.querySelectorAll('#zoomStudentsList input[type=checkbox]').forEach(cb => cb.checked = false);
+};
+
+window.showAdmin = function(sec, btn){
+  document.querySelectorAll('.admin-section').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.admin-tab').forEach(el => el.classList.remove('active'));
+  $('admin-' + sec).classList.add('active');
+  btn.classList.add('active');
+  if(sec === 'zoom') loadZoomSettings();
+};
+
+// =================== ADD STUDENT ===================
+let _editingId = null;
+
+window.saveStudent = async function(){
+  const name  = $('s-name').value.trim();
+  const user  = $('s-user').value.trim();
+  const pass  = $('s-pass').value.trim();
+  const sura  = $('s-sura').value.trim();
+  const start = $('s-start').value;
+  const price = $('s-price').value.trim();
+  const email = $('s-email').value.trim();
+  const msgEl = $('saveMsg');
+
+  if(!name || !user || !pass){
+    msgEl.style.display = 'block';
+    msgEl.style.color = 'var(--red)';
+    msgEl.textContent = '⚠️ يرجى ملء الحقول الأساسية';
+    return;
+  }
+  msgEl.style.display = 'block';
+  msgEl.style.color = 'var(--muted)';
+  msgEl.textContent = 'جاري الحفظ...';
+
+  try {
+    const id = _editingId || ('st_' + Date.now());
+    const data = { name, username: user, password: pass, startSura: sura, startDate: start, price, email };
+    if(!_editingId){
+      data.completedSuras = [];
+      data.hafzi = {jadeed:'', qareeb:'', baeed:'', extra:[]};
+    }
+    await setDoc(doc(db,'students', id), data, {merge: true});
+    msgEl.style.color = 'var(--green)';
+    msgEl.textContent = '✅ تم الحفظ!';
+    toast('✅ تم إضافة الطالب!');
+    resetStudentForm();
+    await fetchAllStudents();
+    renderStudentsList();
+    populateHafziSelect();
+    populateZoomStudents([]);
+    populateRatingSelect();
+  } catch(e){
+    msgEl.style.color = 'var(--red)';
+    msgEl.textContent = '❌ خطأ: ' + e.message;
+  }
+};
+
+window.resetStudentForm = function(){
+  ['s-name','s-user','s-pass','s-sura','s-start','s-price','s-email'].forEach(id => $(id).value = '');
+  _editingId = null;
+  $('addStudentTitle').textContent = '➕ إضافة طالب جديد';
+  $('cancelBtn').style.display = 'none';
+  $('saveMsg').style.display = 'none';
+};
+
+// =================== PARENT SAVE ===================
+window.saveParent = async function(){
+  const name = $('p-name').value.trim();
+  const user = $('p-user').value.trim();
+  const pass = $('p-pass').value.trim();
+  const msgEl = $('parentSaveMsg');
+
+  if(!name || !user || !pass){
+    msgEl.style.display = 'block';
+    msgEl.style.color = 'var(--red)';
+    msgEl.textContent = '⚠️ يرجى ملء الحقول';
+    return;
+  }
+
+  const linked = [...document.querySelectorAll('#parentStudentCheckList input:checked')].map(cb => cb.value);
+  msgEl.style.display = 'block';
+  msgEl.style.color = 'var(--muted)';
+  msgEl.textContent = 'جاري الحفظ...';
+
+  try {
+    await setDoc(doc(db,'parents','p_' + Date.now()), {name, username: user, password: pass, linkedStudents: linked});
+    toast('✅ تم إضافة ولي الأمر!');
+    msgEl.style.color = 'var(--green)';
+    msgEl.textContent = '✅ تم!';
+    $('p-name').value = '';
+    $('p-user').value = '';
+    $('p-pass').value = '';
+    await fetchAllParents();
+    renderParentsList();
+    populateParentStudentChecks();
+  } catch(e){
+    msgEl.style.color = 'var(--red)';
+    msgEl.textContent = '❌ خطأ: ' + e.message;
+  }
+};
+
+window.deleteParent = async function(id){
+  if(!confirm('حذف ولي الأمر؟')) return;
+  try {
+    await deleteDoc(doc(db,'parents', id));
+    toast('🗑️ تم الحذف', '#c0392b');
+    await fetchAllParents();
+    renderParentsList();
+  } catch(e){ toast('❌ خطأ', '#c0392b'); }
+};
+
+// =================== STUDENT MODAL ===================
+window.openStudentModal = function(id){
+  const s = allStudentsCache.find(x => x.id === id);
+  if(!s) return;
+  _modalId = id;
+  $('modal-sname').textContent = s.name || '';
+  $('m-name').value  = s.name || '';
+  $('m-user').value  = s.username || '';
+  $('m-pass').value  = s.password || '';
+  $('m-sura').value  = s.startSura || '';
+  $('m-start').value = s.startDate || '';
+  $('m-price').value = s.price || '';
+  show('studentModal');
+};
+
+window.closeModal = function(id){ hide(id); };
+
+window.updateStudent = async function(){
+  if(!_modalId) return;
+  try {
+    await updateDoc(doc(db,'students', _modalId), {
+      name:      $('m-name').value.trim(),
+      username:  $('m-user').value.trim(),
+      password:  $('m-pass').value.trim(),
+      startSura: $('m-sura').value.trim(),
+      startDate: $('m-start').value,
+      price:     $('m-price').value.trim()
+    });
+    toast('✅ تم التحديث');
+    closeModal('studentModal');
+    await fetchAllStudents();
+    renderStudentsList();
+    populateHafziSelect();
+    populateZoomStudents([]);
+    populateRatingSelect();
+  } catch(e){ toast('❌ خطأ', '#c0392b'); }
+};
+
+window.deleteStudent = async function(){
+  if(!_modalId || !confirm('حذف هذا الطالب؟')) return;
+  try {
+    await deleteDoc(doc(db,'students', _modalId));
+    toast('🗑️ تم الحذف', '#c0392b');
+    closeModal('studentModal');
+    await fetchAllStudents();
+    renderStudentsList();
+    populateHafziSelect();
+    populateZoomStudents([]);
+    populateRatingSelect();
+  } catch(e){ toast('❌ خطأ', '#c0392b'); }
+};
+
+// =================== RATINGS ===================
+window.loadStudentRatingAdmin = async function(){
+  const id = $('ratingStudent').value;
+  if(!id){ hide('ratingAdminArea'); return; }
+  adminRatingVal = 0;
+  $('ratingNote').value = '';
+  try {
+    const snap = await getDoc(doc(db,'ratings', id));
+    if(snap.exists()){
+      const r = snap.data();
+      adminRatingVal = r.stars || 0;
+      $('ratingNote').value = r.note || '';
+    }
+  } catch(e){ console.error(e); }
+  renderAdminStars();
+  show('ratingAdminArea');
+};
+
+function renderAdminStars(){
+  const cont = $('adminStars');
+  cont.innerHTML = '';
+  for(let i = 1; i <= 5; i++){
+    const s = document.createElement('span');
+    s.className = 'star' + (i <= adminRatingVal ? ' active' : '');
+    s.textContent = '⭐';
+    s.dataset.val = i;
+    s.onclick = function(){
+      adminRatingVal = parseInt(this.dataset.val);
+      $('ratingValText').textContent = adminRatingVal + ' / 5 نجوم';
+      renderAdminStars();
+    };
+    cont.appendChild(s);
+  }
+  if(adminRatingVal > 0) $('ratingValText').textContent = adminRatingVal + ' / 5 نجوم';
+}
+
+window.saveRating = async function(){
+  const id = $('ratingStudent').value;
+  if(!id){ toast('اختر طالبًا أولاً', '#c0392b'); return; }
+  if(!adminRatingVal){ toast('اختر عدد النجوم', '#c0392b'); return; }
+  try {
+    await setDoc(doc(db,'ratings', id), {
+      stars: adminRatingVal,
+      note:  $('ratingNote').value.trim(),
+      date:  new Date().toLocaleDateString('ar-EG')
+    });
+    toast('✅ تم حفظ التقييم');
+  } catch(e){ toast('❌ خطأ: ' + e.message, '#c0392b'); }
+};
+
+// =================== HAFZI ===================
+window.loadHafziForEdit = async function(){
+  const id = $('hafziStudent').value;
+  if(!id){ hide('hafziEditArea'); return; }
+  try {
+    const snap = await getDoc(doc(db,'students', id));
+    const s = snap.data();
+    const h = s.hafzi || {};
+    $('h-e-jadeed').value = h.jadeed || '';
+    $('h-e-qareeb').value = h.qareeb || '';
+    $('h-e-baeed').value  = h.baeed  || '';
+    currentSuras = [...(s.completedSuras || [])];
+    currentCustomSections = [...(h.extra || [])];
+    renderSuraList();
+    renderCustomSections();
+    show('hafziEditArea');
+  } catch(e){ console.error(e); }
+};
+
+window.addSura = function(){
+  const v = $('newSura').value.trim();
+  if(!v) return;
+  currentSuras.push(v);
+  $('newSura').value = '';
+  renderSuraList();
+};
+
+window.removeSura = function(i){
+  currentSuras.splice(i, 1);
+  renderSuraList();
+};
+
+function renderSuraList(){
+  $('suraListEdit').innerHTML = currentSuras.map((s, i) =>
+    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">' +
+    '<span class="sura-badge">' + s + '</span>' +
+    '<button class="btn-sm btn-red" onclick="removeSura(' + i + ')">✕</button>' +
+    '<button class="btn-sm btn-green" onclick="openCert(\'' + s.replace(/'/g,"\\'") + '\')">🏆 شهادة</button>' +
+    '</div>'
+  ).join('');
+}
+
+window.addCustomSection = function(){
+  const t = $('newSectionTitle').value.trim();
+  if(!t) return;
+  currentCustomSections.push({title: t, content: ''});
+  $('newSectionTitle').value = '';
+  renderCustomSections();
+};
+
+window.removeSection = function(i){
+  currentCustomSections.splice(i, 1);
+  renderCustomSections();
+};
+
+function renderCustomSections(){
+  $('customSectionsEdit').innerHTML = currentCustomSections.map((s, i) =>
+    '<div style="margin-bottom:12px">' +
+    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">' +
+    '<span class="form-lbl" style="margin:0">📌 ' + s.title + '</span>' +
+    '<button class="btn-sm btn-red" onclick="removeSection(' + i + ')">✕</button>' +
+    '</div>' +
+    '<textarea class="inp" placeholder="محتوى القسم..." data-idx="' + i + '" oninput="currentCustomSections[' + i + '].content=this.value">' + s.content + '</textarea>' +
+    '</div>'
+  ).join('');
+}
+
+window.saveHafzi = async function(){
+  const id = $('hafziStudent').value;
+  if(!id) return;
+  try {
+    await updateDoc(doc(db,'students', id), {
+      completedSuras: currentSuras,
+      hafzi: {
+        jadeed: $('h-e-jadeed').value,
+        qareeb: $('h-e-qareeb').value,
+        baeed:  $('h-e-baeed').value,
+        extra:  currentCustomSections
+      }
+    });
+    toast('✅ تم حفظ محتوى الحفظ');
+  } catch(e){ toast('❌ خطأ: ' + e.message, '#c0392b'); }
+};
+
+// =================== ZOOM ===================
+window.saveZoom = async function(){
+  const url   = $('zoomInput').value.trim();
+  const label = $('zoomLabel').value.trim();
+  const checked = [...document.querySelectorAll('#zoomStudentsList input[type=checkbox]:checked')].map(cb => cb.value);
+  try {
+    await setDoc(doc(db,'settings','zoom'), {url, label, allowedStudents: checked});
+    toast('✅ تم حفظ رابط الحصة');
+  } catch(e){ toast('❌ خطأ: ' + e.message, '#c0392b'); }
+};
+
+async function loadZoomSettings(){
+  try {
+    const zSnap = await getDoc(doc(db,'settings','zoom'));
+    if(zSnap.exists()){
+      const zd = zSnap.data();
+      $('zoomInput').value = zd.url || '';
+      $('zoomLabel').value = zd.label || '';
+      populateZoomStudents(zd.allowedStudents || []);
+    }
+  } catch(e){ console.error(e); }
+}
+
+// =================== CERTIFICATE ===================
+window.openCert = function(sura){
+  const id = $('hafziStudent').value;
+  const s = allStudentsCache.find(x => x.id === id);
+  $('cert-student-name').textContent = s ? s.name : 'الطالب';
+  $('cert-sura').textContent = sura;
+  $('cert-date').textContent = 'بتاريخ: ' + new Date().toLocaleDateString('ar-EG');
+  show('certModal');
+};
+
+// =================== EVENTS ===================
+$('loginBtn').addEventListener('click', doLogin);
+
+['loginUser','loginPass'].forEach(id => {
+  $(id).addEventListener('keydown', e => { if(e.key === 'Enter') doLogin(); });
+});
+
+['studentModal','certModal'].forEach(id => {
+  $(id).addEventListener('click', function(e){ if(e.target === this) closeModal(id); });
+});
+</script>
+</body>
+</html>
